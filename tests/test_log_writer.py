@@ -16,7 +16,10 @@ def test_sanitize_port_name_cross_platform() -> None:
 
 def test_format_log_line_covers_all_kinds_and_partial() -> None:
     ts = datetime(2026, 12, 13, 15, 15, 1, 123000, tzinfo=timezone.utc)
-    assert format_log_line(LogEntry(1, ts, 0.0, "rx", "boot")) == "[2026-12-13T15:15:01.123Z] [RX] boot"
+    assert (
+        format_log_line(LogEntry(1, ts, 0.0, "rx", "boot"))
+        == "[2026-12-13T15:15:01.123Z] [RX] boot"
+    )
     assert (
         format_log_line(LogEntry(2, ts, 1.0, "rx", "fault", partial=True))
         == "[2026-12-13T15:15:01.123Z] [RX~] fault"

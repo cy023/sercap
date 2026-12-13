@@ -69,7 +69,8 @@ def format_actionable_error(
         target = port or "requested port"
         return (
             f"Error: Could not access {target}: {msg}. "
-            "Call sercap_list_ports to verify the current port name (USB ports can renumber after replug)."
+            "Call sercap_list_ports to verify the current port name "
+            "(USB ports can renumber after replug)."
         )
 
     if isinstance(exc, re.error):
@@ -177,7 +178,8 @@ def format_open_result(
 
     return "\n".join(
         [
-            f"Opened `{snap.port}` as session `{snap.session_id}` @ {snap.baudrate} baud (auto_reconnect={snap.auto_reconnect}).",
+            f"Opened `{snap.port}` as session `{snap.session_id}` @ {snap.baudrate} baud "
+            f"(auto_reconnect={snap.auto_reconnect}).",
             f"- Log file: `{snap.log_file}`",
             f"- Live view: `{tail_hint}`",
             f"- Current seq: `{snap.latest_seq}`",
@@ -382,7 +384,10 @@ def format_search(
         f"(showing {len(res.matches)}, has_more={res.has_more})"
     ]
     if res.truncated:
-        lines.append("Note: Earlier entries were evicted from ring buffer; use scope='file' for full log.")
+        lines.append(
+            "Note: Earlier entries were evicted from ring buffer; "
+            "use scope='file' for full log."
+        )
     if not res.matches:
         lines.append("No matches found.")
         return "\n".join(lines)

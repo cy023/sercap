@@ -9,7 +9,7 @@ description = "Lightweight cross-platform bare-metal UART MCP server (observe-fi
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "mcp>=1.2.0",
+    "mcp>=2.0.0",
     "pyserial>=3.5",
     "pydantic>=2.0",
 ]

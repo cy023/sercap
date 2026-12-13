@@ -102,7 +102,8 @@ class SessionManager:
             return base
         if name and name.strip():
             raise ValueError(
-                f"Session name '{base}' is already in use. Choose a different name or close it first."
+                f"Session name '{base}' is already in use. "
+                "Choose a different name or close it first."
             )
         suffix = 2
         while f"{base}_{suffix}" in self._sessions:
@@ -152,4 +153,6 @@ class SessionManager:
             try:
                 session.close()
             except Exception:
-                logger.warning("Failed to close session %s cleanly", session.session_id, exc_info=True)
+                logger.warning(
+                    "Failed to close session %s cleanly", session.session_id, exc_info=True
+                )

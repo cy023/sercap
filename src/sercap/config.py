@@ -60,7 +60,9 @@ def _parse_bool_env(raw: str, name: str) -> bool:
         return True
     if normalized in _FALSY:
         return False
-    raise ValueError(f"Invalid boolean value for {name}: {raw!r} (expected 1/true/yes or 0/false/no)")
+    raise ValueError(
+        f"Invalid boolean value for {name}: {raw!r} (expected 1/true/yes or 0/false/no)"
+    )
 
 
 def load_config(
