@@ -67,6 +67,22 @@ def test_partial_line_flush_before_hardfault_hang(tmp_path: Path) -> None:
         s.close()
 
 
+def test_partial_line_flush_when_chunk_ends_mid_line_after_newline(tmp_path: Path) -> None:
+    # Final review: "ok\nHardFault..." in ONE chunk leaves a remainder that must still flush
+    factory = FakeTransportFactory()
+    s = _make_session(tmp_path, factory, partial_flush_ms=30)
+    s.start()
+    try:
+        factory.current.feed(b"boot ok\nHardFault pc=0x1")
+        res = s.wait_for(pattern="HardFault", since_seq=0, timeout_s=1.0)
+        assert res.status == "matched"
+        assert res.matched_entry is not None
+        assert res.matched_entry.partial is True
+        assert res.matched_entry.text == "HardFault pc=0x1"
+    finally:
+        s.close()
+
+
 def test_wait_for_modes_idle_requires_rx_or_semantics_and_window_complete(tmp_path: Path) -> None:
     factory = FakeTransportFactory()
     s = _make_session(tmp_path, factory)

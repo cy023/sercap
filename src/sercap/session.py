@@ -629,6 +629,8 @@ class SerialSession:
                         self._record("rx", text, partial=False)
                     else:
                         line_buf.append(ch)
+                # Remainder after the last newline must still be eligible for partial flush
+                last_rx_mono = time.monotonic() if line_buf else None
             else:
                 if line_buf and last_rx_mono is not None:
                     idle_elapsed_ms = (time.monotonic() - last_rx_mono) * 1000.0
