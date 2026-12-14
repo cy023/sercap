@@ -181,3 +181,37 @@ def test_write_permission_guard_and_file_search_for_evicted_lines(tmp_path: Path
         assert f_rw.current.written == [b"start\r\n"]
     finally:
         s_rw.close()
+
+
+def test_ansi_stripped_for_match_but_preserved_in_text(tmp_path: Path) -> None:
+    factory = FakeTransportFactory()
+    s = _make_session(tmp_path, factory)
+    s.start()
+    try:
+        factory.current.feed(b"\x1b[31mERROR: boom\x1b[0m\n")
+        res = s.wait_for(pattern="^ERROR:", since_seq=0, timeout_s=1.0)
+        assert res.status == "matched"
+        assert res.matched_entry is not None
+        assert "\x1b[31m" in res.matched_entry.text
+
+        res2 = s.wait_for(
+            pattern="^ERROR:", since_seq=0, timeout_s=0.1, strip_ansi_codes=False
+        )
+        assert res2.status == "timeout"
+    finally:
+        s.close()
+
+
+def test_since_mark_without_mark_raises_no_mark_error(tmp_path: Path) -> None:
+    from sercap.buffer import NoMarkError
+
+    factory = FakeTransportFactory()
+    s = _make_session(tmp_path, factory)
+    s.start()
+    try:
+        with pytest.raises(NoMarkError):
+            s.wait_for(pattern="x", since_mark=True, timeout_s=0.1)
+        with pytest.raises(NoMarkError):
+            s.search("x", since_mark=True)
+    finally:
+        s.close()
