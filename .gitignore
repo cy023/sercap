@@ -8,3 +8,8 @@ build/
 .ruff_cache/
 .superpowers/
 docs/superpowers/plans/
+.agents/
+.archify/
+.norn/
+*.vsix
+*.tgz
